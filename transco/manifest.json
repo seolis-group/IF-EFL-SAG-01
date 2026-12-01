@@ -1,14 +1,14 @@
 {
     "interface": "PARAMETRAGE",
-    "version": 4,
-    "publie_le": "2026-11-24T20:48:49+00:00",
+    "version": 5,
+    "publie_le": "2026-12-01T06:28:33+00:00",
     "publie_par": "admin",
-    "commentaire": "Codes taxe par compte : 0 → 004 sur tous les journaux, codes propres aux comptes de TVA (comptabilité, 24/11)",
+    "commentaire": "Transco v2 (Patricia, mail du 29/11) : services CCE(0) SELIA/SEOLIS, comptes analytiques CCE(2) GEREDIS",
     "fichiers": [
         {
             "nom": "correspondances_ubw_sage.csv",
             "lignes": 341,
-            "sha256": "7f538df3eac7090499af04ec9d6dc424d72899490df2306df46edb02780e0040"
+            "sha256": "3c871bdd9e58fcb186d70e718d0f50e9556e9465f7dda62943d8bdc49b18d460"
         },
         {
             "nom": "codes_taxe.csv",
