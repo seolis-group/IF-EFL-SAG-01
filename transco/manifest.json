@@ -1,14 +1,14 @@
 {
     "interface": "PARAMETRAGE",
-    "version": 5,
-    "publie_le": "2026-12-01T06:28:33+00:00",
+    "version": 6,
+    "publie_le": "2026-12-01T06:39:28+00:00",
     "publie_par": "admin",
-    "commentaire": "Transco v2 (Patricia, mail du 29/11) : services CCE(0) SELIA/SEOLIS, comptes analytiques CCE(2) GEREDIS",
+    "commentaire": "Transco v2 : service 899 des lignes GEREDIS 704313 RAC et 704533 PRE (classeur du 29/11)",
     "fichiers": [
         {
             "nom": "correspondances_ubw_sage.csv",
             "lignes": 341,
-            "sha256": "3c871bdd9e58fcb186d70e718d0f50e9556e9465f7dda62943d8bdc49b18d460"
+            "sha256": "15b776fd348e29ebdb855a99b312b91e403215fcff5dd9714b5d5775487fed8b"
         },
         {
             "nom": "codes_taxe.csv",
