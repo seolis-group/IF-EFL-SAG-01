@@ -1,14 +1,14 @@
 {
     "interface": "PARAMETRAGE",
-    "version": 6,
-    "publie_le": "2026-12-01T06:39:28+00:00",
+    "version": 7,
+    "publie_le": "2026-12-03T18:15:23+00:00",
     "publie_par": "admin",
-    "commentaire": "Transco v2 : service 899 des lignes GEREDIS 704313 RAC et 704533 PRE (classeur du 29/11)",
+    "commentaire": "Réponses comptables SEOLIS du 03/12/2026 : règles « * » (quels que soient les ana) et combinaisons manquantes GEREDIS, SELIA, SEOLIS",
     "fichiers": [
         {
             "nom": "correspondances_ubw_sage.csv",
-            "lignes": 341,
-            "sha256": "15b776fd348e29ebdb855a99b312b91e403215fcff5dd9714b5d5775487fed8b"
+            "lignes": 352,
+            "sha256": "df0a1c21e8fd1c580ce55f1096b602e5e5bbebb6465c254281fd32cf4c5fb5bf"
         },
         {
             "nom": "codes_taxe.csv",

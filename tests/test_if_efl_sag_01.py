@@ -70,6 +70,12 @@ def run(lines: list[str]):
     return transform_lines(lines, CONFIG, TRANSCO, "20260430")
 
 
+def transform_line_stub(account: str, ana3: str, ana5: str):
+    from interfaces.if_efl_sag_01.model import EfluidLine
+    return EfluidLine(1, "", "", "VE", "GL", COMPANY, account, "", "", ana3, ana5, "0", "EUR", "1", "100",
+                      "", "20260429", "CG260429")
+
+
 class TransformTests(unittest.TestCase):
     def test_invoice_piece_with_analytic_line(self) -> None:
         output, rejected, stats = run([
@@ -200,6 +206,23 @@ class TransformTests(unittest.TestCase):
         self.assertIn("combinaison analytique absente", rejected[1].reason)
         self.assertIn("ligne(s) 2", rejected[0].reason)
         self.assertEqual(stats.pieces_rejected, 1)
+
+    def test_wildcard_ana_matches_any_combination_and_exact_wins(self) -> None:
+        rows = [
+            AccountTransco("706200", "706200", "*", "*", "*", "899", "9999999"),
+            AccountTransco("704650", "704650", "*", "GRD", "9865103", "899", "9360000"),
+            AccountTransco("704650", "704650", "*", "*", "*", "899", "9000000"),
+            AccountTransco("704650", "704650", "*", "GRD", "*", "899", "9100000"),
+        ]
+        transco = Transco(rows, {("0", ""): "004"})
+        def sections(account: str, ana3: str, ana5: str) -> tuple[str, str]:
+            line = transform_line_stub(account, ana3, ana5)
+            return transco.analytic_sections(line, required=True)
+        self.assertEqual(sections("706200", "FOU", "9807001"), ("899", "9999999"))
+        self.assertEqual(sections("706200", "", "9800999"), ("899", "9999999"))
+        self.assertEqual(sections("704650", "GRD", "9865103"), ("899", "9360000"))
+        self.assertEqual(sections("704650", "GRD", "1234567"), ("899", "9100000"))
+        self.assertEqual(sections("704650", "RAC", "1234567"), ("899", "9000000"))
 
     def test_empty_sage_account_is_rejected(self) -> None:
         _, rejected, _ = run([

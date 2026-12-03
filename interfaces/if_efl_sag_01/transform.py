@@ -29,6 +29,10 @@ CHANTIER_RULE = "CCE(1)"
 QUANTITY_RULE = "QTY"
 
 
+# Valeur d'ANA1 / ANA3 / ANA5 d'une correspondance valable pour toute valeur de l'écriture.
+WILDCARD = "*"
+
+
 class Transco:
     """Tables de transcodification comptes / sections / codes taxe."""
 
@@ -71,7 +75,7 @@ class Transco:
         """Retourne (section service CCE(0), compte analytique CCE(2))."""
         rows = self.by_account.get(line.account, [])
         if required:
-            rows = [row for row in rows if row.ana3 == line.ana3 and row.ana5 == line.ana5]
+            rows = self.matching_rows(rows, line)
             if not rows:
                 raise ValueError(
                     f"combinaison analytique absente de la transcodification "
@@ -86,6 +90,18 @@ class Transco:
         if required and not (service and analytic_account):
             raise ValueError(f"section service ou compte analytique Sage non renseigné pour le compte {line.account}")
         return service, analytic_account
+
+    @staticmethod
+    def matching_rows(rows: list[AccountTransco], line: EfluidLine) -> list[AccountTransco]:
+        """Lignes du compte qui conviennent à l'ANA3 et à l'ANA5 de l'écriture. « * » vaut toute valeur
+        (« quels que soient les ana », SEOLIS 03/12/2026) ; la correspondance exacte l'emporte, puis la plus précise."""
+        def fits(value: str, expected: str) -> bool:
+            return value == WILDCARD or value == expected
+        candidates = [row for row in rows if fits(row.ana3, line.ana3) and fits(row.ana5, line.ana5)]
+        if not candidates:
+            return []
+        best = min((row.ana3 == WILDCARD) + (row.ana5 == WILDCARD) for row in candidates)
+        return [row for row in candidates if (row.ana3 == WILDCARD) + (row.ana5 == WILDCARD) == best]
 
     def tax(self, code: str, sage_account: str = "") -> str:
         """Code taxe Sage : ligne propre au compte Sage (comptes de TVA), sinon ligne sans compte."""

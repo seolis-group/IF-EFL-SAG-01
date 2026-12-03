@@ -159,7 +159,10 @@ Règles validées en atelier le 21/10/2026, sauf mention contraire.
   en `LEDTYP` 2 (sans partenaire ni taxe, comme dans le fichier type Sage), suivie
   d'une ligne A :
   - `CCE(0)` service et `CCE(2)` compte analytique : transcodification par
-    compte, ANA3 (zone 9) et ANA5 (zone 11), obligatoire pour les classes 6 et 7 ;
+    compte, ANA3 (zone 9) et ANA5 (zone 11), obligatoire pour les classes 6 et 7. Une
+    correspondance avec `*` en ANA3 ou ANA5 vaut pour toute valeur de l'écriture (« quels que
+    soient les ana », comptabilité SEOLIS du 03/12/2026) ; la plus précise l'emporte
+    (combinaison exacte, puis une seule `*`, puis `*` / `*`) ;
   - `CCE(1)` chantier : ANA2 (zone 8) pour les comptes Sage de la règle `CCE(1)`, vide sinon ;
   - `CCE(3)` marché : vide ;
   - `QTY` quantité : ANA2 (zone 8) pour les comptes Sage de la règle `QTY`, vide sinon.
