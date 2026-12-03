@@ -20,7 +20,7 @@ Référence : *Spécifications générales – Interface Efluid*, § 6.5 et § 7
 ## Exécution
 
 ```bash
-cd /Users/marraillac/workspace/PRESTATIONS/SEOLIS/BATCHS/IF-EFL-SAG-01
+cd <répertoire d'installation>/IF-EFL-SAG-01
 
 # toutes les sociétés
 python3.12 -m interfaces.if_efl_sag_01 \
